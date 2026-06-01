@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon.com - Shop Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Ember+Display:wght@400;700&family=Amazon+Ember:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --amazon-orange: #FF9900;
+    --amazon-dark: #131921;
+    --amazon-mid: #232F3E;
+    --amazon-light-blue: #37475A;
+    --amazon-red: #B12704;
+    --amazon-green: #007600;
+    --amazon-link: #007185;
+    --amazon-link-hover: #C7511F;
+    --amazon-yellow: #FFD814;
+    --amazon-yellow-hover: #F7CA00;
+    --card-bg: #fff;
+    --text-dark: #0F1111;
+    --text-mid: #565959;
+    --border: #D5D9D9;
+    --bg-page: #EAEDED;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-dark);
+    font-size: 13px;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  img { display: block; }
+
+  /* ====== HEADER ====== */
+  header {
+    background: var(--amazon-dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .header-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    padding: 4px 6px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .logo:hover { border-color: #fff; }
+  .logo-img {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 40'%3E%3Ctext x='2' y='30' font-family='Arial' font-size='26' font-weight='bold' fill='%23FF9900'%3Eamazon%3C/text%3E%3Cpath d='M8 35 Q45 42 90 33' stroke='%23FF9900' stroke-width='2.5' fill='none'/%3E%3Cpolygon points='90,30 95,37 85,37' fill='%23FF9900'/%3E%3C/svg%3E") no-repeat center;
+    background-size: contain;
+    width: 110px;
+    height: 36px;
+  }
+  .logo-in { color: #fff; font-size: 10px; margin-top: 2px; }
+
+  .location {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    color: #fff;
+    border: 1px solid transparent;
+    padding: 4px 6px;
+    border-radius: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s;
+  }
+  .location:hover { border-color: #fff; }
+  .location-icon { font-size: 18px; line-height: 1; }
+  .location-text { font-size: 12px; }
+  .location-text small { display: block; color: #ccc; font-size: 10px; }
+
+  .search-bar {
+    flex: 1;
+    display: flex;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 40px;
+    min-width: 0;
+  }
+  .search-cat {
+    background: #F3F3F3;
+    border: none;
+    padding: 0 8px;
+    font-size: 12px;
+    color: #333;
+    cursor: pointer;
+    border-right: 1px solid #cdcdcd;
+    white-space: nowrap;
+    outline: none;
+    min-width: 60px;
+  }
+  .search-input {
+    flex: 1;
+    border: none;
+    padding: 0 12px;
+    font-size: 15px;
+    outline: none;
+    min-width: 0;
+  }
+  .search-btn {
+    background: var(--amazon-orange);
+    border: none;
+    padding: 0 14px;
+    cursor: pointer;
+    font-size: 20px;
+    color: #333;
+    transition: background 0.15s;
+  }
+  .search-btn:hover { background: #e68900; }
+
+  .header-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .header-btn {
+    color: #fff;
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    border-radius: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s;
+    line-height: 1.4;
+  }
+  .header-btn:hover { border-color: #fff; }
+  .header-btn small { display: block; font-size: 10px; color: #ccc; }
+  .header-btn strong { display: block; font-size: 13px; }
+  .cart-btn { display: flex; align-items: center; gap: 6px; }
+  .cart-count {
+    background: var(--amazon-orange);
+    color: #111;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 20px;
+    text-align: center;
+    border-radius: 50%;
+    line-height: 1.4;
+  }
+
+  /* NAV BAR */
+  .nav-bar {
+    background: var(--amazon-light-blue);
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-link {
+    color: #fff;
+    font-size: 13px;
+    padding: 8px 10px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-link:hover { border-color: #fff; }
+  .nav-link.all { font-weight: bold; font-size: 14px; }
+
+  /* ====== HERO BANNER ====== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    height: 500px;
+    margin-bottom: -80px;
+  }
+  .hero-slides { display: flex; width: 100%; height: 100%; }
+  .hero-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .hero-slide:nth-child(1) { background: linear-gradient(135deg, #0a2342 0%, #1a3a6b 40%, #2563ab 70%, #3b82f6 100%); }
+  .hero-slide:nth-child(2) { background: linear-gradient(135deg, #1a0a0a 0%, #5c1111 40%, #9c2323 70%, #c0392b 100%); }
+  .hero-slide:nth-child(3) { background: linear-gradient(135deg, #0a2a0a 0%, #145214 40%, #1e7e1e 70%, #27ae60 100%); }
+  .hero-content {
+    padding: 0 60px;
+    color: #fff;
+    max-width: 500px;
+    z-index: 2;
+  }
+  .hero-content .badge {
+    background: var(--amazon-orange);
+    color: #111;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .hero-content h1 { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+  .hero-content p { font-size: 16px; opacity: 0.85; margin-bottom: 24px; }
+  .hero-btn {
+    background: var(--amazon-yellow);
+    color: #111;
+    border: none;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .hero-btn:hover { background: var(--amazon-yellow-hover); transform: translateY(-1px); }
+  .hero-decor {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 150px;
+    opacity: 0.12;
+    z-index: 1;
+  }
+  .hero-arrows {
+    position: absolute;
+    bottom: 100px;
+    left: 60px;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+  }
+  .hero-arrow {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .hero-arrow.active { background: var(--amazon-orange); }
+
+  /* ====== MAIN CONTENT ====== */
+  .main-content {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 10px 20px;
+  }
+
+  /* ====== SECTION CARDS GRID ====== */
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 90px;
+  }
+
+  .section-card {
+    background: var(--card-bg);
+    border-radius: 4px;
+    padding: 18px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+    overflow: hidden;
+  }
+  .section-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+
+  .section-card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .product-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .product-grid-2 .prod-img {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #f5f5f5;
+  }
+  .product-grid-2 .prod-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .product-grid-2 .prod-label {
+    font-size: 11px;
+    color: var(--text-mid);
+    margin-top: 3px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .see-more {
+    color: var(--amazon-link);
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 4px;
+  }
+  .see-more:hover { color: var(--amazon-link-hover); text-decoration: underline; }
+
+  /* Product images using emojis + colors */
+  .emoji-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  }
+
+  /* ====== PROMO BANNER ====== */
+  .promo-banner {
+    background: linear-gradient(135deg, #131921, #232F3E);
+    border-radius: 4px;
+    padding: 28px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .promo-banner::before {
+    content: '';
+    position: absolute;
+    right: -50px;
+    top: -50px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,153,0,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .promo-left h2 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  .promo-left p { font-size: 15px; opacity: 0.8; }
+  .promo-right { text-align: right; }
+  .promo-right .big-price {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--amazon-orange);
+    line-height: 1;
+  }
+  .promo-right small { color: #ccc; font-size: 13px; }
+  .promo-btn {
+    background: var(--amazon-yellow);
+    color: #111;
+    border: none;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+  .promo-btn:hover { background: var(--amazon-yellow-hover); }
+
+  /* ====== DEALS STRIP ====== */
+  .deals-strip {
+    background: var(--card-bg);
+    border-radius: 4px;
+    padding: 18px;
+    margin: 14px 0;
+  }
+  .deals-strip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .deals-strip-header h2 { font-size: 20px; font-weight: 700; }
+  .deals-strip-header .see-all { color: var(--amazon-link); font-size: 13px; cursor: pointer; }
+  .deals-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .deals-row::-webkit-scrollbar { display: none; }
+  .deal-card {
+    flex-shrink: 0;
+    width: 160px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .deal-card:hover { transform: translateY(-2px); }
+  .deal-img {
+    width: 160px;
+    height: 160px;
+    background: #f5f5f5;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    margin-bottom: 8px;
+  }
+  .deal-badge {
+    background: var(--amazon-red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  .deal-title { font-size: 12px; color: var(--text-mid); line-height: 1.4; }
+
+  /* ====== WIDE SECTIONS ====== */
+  .wide-section {
+    background: var(--card-bg);
+    border-radius: 4px;
+    padding: 22px;
+    margin: 14px 0;
+  }
+  .wide-section h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+  .wide-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+  .wide-item {
+    text-align: center;
+    cursor: pointer;
+  }
+  .wide-item:hover .wide-img { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .wide-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #f5f5f5;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin-bottom: 8px;
+    transition: box-shadow 0.2s;
+  }
+  .wide-label { font-size: 12px; color: var(--text-dark); font-weight: 500; }
+  .wide-sub { font-size: 11px; color: var(--amazon-link); }
+
+  /* ====== FULL-WIDTH IMAGE BANNERS ====== */
+  .banner-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .mini-banner {
+    border-radius: 4px;
+    padding: 28px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .mini-banner h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; position: relative; z-index: 2; }
+  .mini-banner p { font-size: 13px; opacity: 0.85; margin-bottom: 14px; position: relative; z-index: 2; }
+  .mini-banner a { color: #fff; font-size: 13px; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.5); position: relative; z-index: 2; }
+  .mini-banner .emoji-bg { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 80px; opacity: 0.2; }
+
+  /* Category colors */
+  .bg-electronics { background: linear-gradient(135deg, #0d1b2a, #1b4332); }
+  .bg-fitness { background: linear-gradient(135deg, #4a0e0e, #c0392b); }
+  .bg-fashion { background: linear-gradient(135deg, #2c0a37, #8e44ad); }
+  .bg-home { background: linear-gradient(135deg, #0a1a2a, #1e6091); }
+  .bg-beauty { background: linear-gradient(135deg, #3d0a0a, #e74c3c); }
+  .bg-shoes { background: linear-gradient(135deg, #1a0a0a, #6c3483); }
+  .bg-gaming { background: linear-gradient(135deg, #0a1a0a, #1e8449); }
+  .bg-baby { background: linear-gradient(135deg, #1a2a0a, #f39c12); }
+  .bg-books { background: linear-gradient(135deg, #1a0a2a, #2980b9); }
+  .bg-travel { background: linear-gradient(135deg, #0a2a1a, #1abc9c); }
+
+  /* ====== FOOTER ====== */
+  .back-top {
+    background: #37475A;
+    text-align: center;
+    padding: 14px;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: background 0.2s;
+  }
+  .back-top:hover { background: #485769; }
+
+  footer {
+    background: var(--amazon-mid);
+    color: #fff;
+    padding-top: 40px;
+  }
+
+  .footer-main {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 30px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+
+  .footer-col h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #fff;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a {
+    color: #ccc;
+    font-size: 13px;
+    transition: color 0.15s;
+  }
+  .footer-col ul li a:hover { color: #fff; text-decoration: underline; }
+
+  .footer-mid {
+    background: var(--amazon-light-blue);
+    border-top: 1px solid #3d515a;
+    border-bottom: 1px solid #3d515a;
+    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .footer-mid-logo { color: #fff; font-size: 20px; font-weight: bold; }
+  .footer-mid-logo span { color: var(--amazon-orange); }
+  .country-sel {
+    border: 1px solid #aaa;
+    background: transparent;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+  }
+  .lang-sel {
+    border: 1px solid #aaa;
+    background: transparent;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .footer-bottom {
+    background: var(--amazon-dark);
+    padding: 20px 30px;
+    text-align: center;
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .footer-links a {
+    color: #ccc;
+    font-size: 12px;
+    transition: color 0.15s;
+  }
+  .footer-links a:hover { color: #fff; text-decoration: underline; }
+  .footer-copy { color: #888; font-size: 12px; }
+  .footer-copy span { color: var(--amazon-orange); font-weight: bold; }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .sections-grid { grid-template-columns: repeat(3, 1fr); }
+    .wide-grid { grid-template-columns: repeat(4, 1fr); }
+    .footer-main { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .header-main { flex-wrap: wrap; }
+    .search-bar { order: 3; width: 100%; }
+    .sections-grid { grid-template-columns: repeat(2, 1fr); }
+    .wide-grid { grid-template-columns: repeat(3, 1fr); }
+    .banner-row { grid-template-columns: 1fr; }
+    .footer-main { grid-template-columns: 1fr 1fr; }
+    .hero { height: 350px; }
+    .hero-content h1 { font-size: 24px; }
+    .hero-decor { display: none; }
+    .promo-banner { flex-direction: column; gap: 16px; text-align: center; }
+    .promo-right { text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .sections-grid { grid-template-columns: 1fr 1fr; }
+    .wide-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-main { grid-template-columns: 1fr; }
+    .header-actions { gap: 2px; }
+    .header-btn strong { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-main">
+    <div class="logo">
+      <div class="logo-img"></div>
+      <div class="logo-in">.com</div>
+    </div>
+
+    <div class="location">
+      <div class="location-icon">📍</div>
+      <div class="location-text">
+        <small>Deliver to Pakistan</small>
+        <strong>Select location</strong>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <select class="search-cat">
+        <option>All</option>
+        <option>Electronics</option>
+        <option>Clothing</option>
+        <option>Books</option>
+        <option>Sports</option>
+        <option>Home</option>
+        <option>Beauty</option>
+        <option>Toys</option>
+        <option>Games</option>
+      </select>
+      <input type="text" class="search-input" placeholder="Search Amazon">
+      <button class="search-btn">🔍</button>
+    </div>
+
+    <div class="header-actions">
+      <div class="header-btn">
+        <small>Hello, sign in</small>
+        <strong>Account & Lists ▾</strong>
+      </div>
+      <div class="header-btn">
+        <small>Returns</small>
+        <strong>& Orders</strong>
+      </div>
+      <div class="header-btn cart-btn">
+        <div class="cart-count">0</div>
+        <div>
+          <strong>Cart 🛒</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-bar">
+    <div class="nav-link all">☰ All</div>
+    <div class="nav-link">Today's Deals</div>
+    <div class="nav-link">Customer Service</div>
+    <div class="nav-link">Gift Cards</div>
+    <div class="nav-link">Registry</div>
+    <div class="nav-link">Sell</div>
+    <div class="nav-link">Prime</div>
+    <div class="nav-link">Electronics</div>
+    <div class="nav-link">Fashion</div>
+    <div class="nav-link">Home & Kitchen</div>
+    <div class="nav-link">Books</div>
+    <div class="nav-link">Sports</div>
+    <div class="nav-link">Beauty</div>
+    <div class="nav-link">Toys</div>
+    <div class="nav-link">Pakistan Store</div>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<div class="hero" id="heroSlider">
+  <div class="hero-slides" id="heroSlides" style="transition: transform 0.5s ease; display:flex;">
+    <div class="hero-slide">
+      <div class="hero-decor">💻</div>
+      <div class="hero-content">
+        <div class="badge">New Arrivals</div>
+        <h1>Plug In With Our Electronics</h1>
+        <p>Score the top PCs and accessories. Power up your digital life today.</p>
+        <button class="hero-btn">Shop Electronics</button>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <div class="hero-decor">👟</div>
+      <div class="hero-content">
+        <div class="badge">Top Deals</div>
+        <h1>Fashion Trends in Shoes</h1>
+        <p>Step into style with the latest footwear collections. Shoes under $50!</p>
+        <button class="hero-btn">Shop Shoes</button>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <div class="hero-decor">🏋️</div>
+      <div class="hero-content">
+        <div class="badge">Health & Fitness</div>
+        <h1>Gear Up to Get Fit</h1>
+        <p>Everything you need for your wellness journey. Yoga needs under $50!</p>
+        <button class="hero-btn">Shop Fitness</button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-arrows">
+    <div class="hero-arrow active" onclick="goSlide(0)"></div>
+    <div class="hero-arrow" onclick="goSlide(1)"></div>
+    <div class="hero-arrow" onclick="goSlide(2)"></div>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-content">
+
+  <!-- Section Cards Grid -->
+  <div class="sections-grid">
+
+    <!-- 1 -->
+    <div class="section-card">
+      <h2>Plug In With Our Electronics</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🖥️</div></div><div class="prod-label">Monitors</div></div>
+        <div><div class="prod-img"><div class="emoji-card">⌨️</div></div><div class="prod-label">Keyboards</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🖱️</div></div><div class="prod-label">Mouse</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🎧</div></div><div class="prod-label">Headphones</div></div>
+      </div>
+      <a class="see-more">Shop electronics →</a>
+    </div>
+
+    <!-- 2 -->
+    <div class="section-card">
+      <h2>Score the Top PCs and Accessories</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">💻</div></div><div class="prod-label">Laptops</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🖨️</div></div><div class="prod-label">Printers</div></div>
+        <div><div class="prod-img"><div class="emoji-card">💾</div></div><div class="prod-label">Storage</div></div>
+        <div><div class="prod-img"><div class="emoji-card">📷</div></div><div class="prod-label">Webcams</div></div>
+      </div>
+      <a class="see-more">Shop top PCs →</a>
+    </div>
+
+    <!-- 3 -->
+    <div class="section-card">
+      <h2>Gear Up to Get Fit</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🏋️</div></div><div class="prod-label">Weights</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧘</div></div><div class="prod-label">Yoga</div></div>
+        <div><div class="prod-img"><div class="emoji-card">👟</div></div><div class="prod-label">Running</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🚴</div></div><div class="prod-label">Cycling</div></div>
+      </div>
+      <a class="see-more">Shop fitness →</a>
+    </div>
+
+    <!-- 4 -->
+    <div class="section-card">
+      <h2>Apparel Under $25</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">👕</div></div><div class="prod-label">T-Shirts</div></div>
+        <div><div class="prod-img"><div class="emoji-card">👖</div></div><div class="prod-label">Pants</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧥</div></div><div class="prod-label">Jackets</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧢</div></div><div class="prod-label">Hats</div></div>
+      </div>
+      <a class="see-more">Shop apparel →</a>
+    </div>
+
+    <!-- 5 -->
+    <div class="section-card">
+      <h2>Fantastic Finds for Home</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🛋️</div></div><div class="prod-label">Furniture</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🕯️</div></div><div class="prod-label">Décor</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🛁</div></div><div class="prod-label">Bath</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🪴</div></div><div class="prod-label">Plants</div></div>
+      </div>
+      <a class="see-more">Shop home →</a>
+    </div>
+
+    <!-- 6 -->
+    <div class="section-card">
+      <h2>Shine Brighter With Your Fashion Faves</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">💍</div></div><div class="prod-label">Jewelry</div></div>
+        <div><div class="prod-img"><div class="emoji-card">👜</div></div><div class="prod-label">Bags</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🕶️</div></div><div class="prod-label">Sunglasses</div></div>
+        <div><div class="prod-img"><div class="emoji-card">⌚</div></div><div class="prod-label">Watches</div></div>
+      </div>
+      <a class="see-more">Shop fashion →</a>
+    </div>
+
+    <!-- 7 -->
+    <div class="section-card">
+      <h2>Level Up Your PC Here</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🎮</div></div><div class="prod-label">GPU</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🔧</div></div><div class="prod-label">CPU</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧩</div></div><div class="prod-label">Motherboard</div></div>
+        <div><div class="prod-img"><div class="emoji-card">💡</div></div><div class="prod-label">RGB Lights</div></div>
+      </div>
+      <a class="see-more">Shop PC parts →</a>
+    </div>
+
+    <!-- 8 -->
+    <div class="section-card">
+      <h2>Unveil Your Radiance</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">💄</div></div><div class="prod-label">Lipstick</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧴</div></div><div class="prod-label">Skincare</div></div>
+        <div><div class="prod-img"><div class="emoji-card">💅</div></div><div class="prod-label">Nail Polish</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🌸</div></div><div class="prod-label">Perfume</div></div>
+      </div>
+      <a class="see-more">Shop beauty →</a>
+    </div>
+
+  </div>
+
+  <!-- Deals Strip -->
+  <div class="deals-strip" style="margin-top:14px;">
+    <div class="deals-strip-header">
+      <h2>🔥 Deals on Top Categories</h2>
+      <span class="see-all">See all deals →</span>
+    </div>
+    <div class="deals-row">
+      <div class="deal-card"><div class="deal-img">💻</div><div class="deal-badge">Up to 40% off</div><div class="deal-title">Laptops & Computers</div></div>
+      <div class="deal-card"><div class="deal-img">📱</div><div class="deal-badge">Up to 30% off</div><div class="deal-title">Mobile Accessories</div></div>
+      <div class="deal-card"><div class="deal-img">👟</div><div class="deal-badge">Up to 50% off</div><div class="deal-title">Shoes & Footwear</div></div>
+      <div class="deal-card"><div class="deal-img">🏠</div><div class="deal-badge">Up to 35% off</div><div class="deal-title">Home & Kitchen</div></div>
+      <div class="deal-card"><div class="deal-img">🎮</div><div class="deal-badge">Up to 45% off</div><div class="deal-title">Video Games</div></div>
+      <div class="deal-card"><div class="deal-img">📚</div><div class="deal-badge">Up to 60% off</div><div class="deal-title">Books & Media</div></div>
+      <div class="deal-card"><div class="deal-img">🧴</div><div class="deal-badge">Up to 25% off</div><div class="deal-title">Beauty & Personal Care</div></div>
+      <div class="deal-card"><div class="deal-img">🧸</div><div class="deal-badge">Up to 40% off</div><div class="deal-title">Toys & Games</div></div>
+    </div>
+  </div>
+
+  <!-- More section cards -->
+  <div class="sections-grid">
+
+    <div class="section-card">
+      <h2>Fashion Trends in Shoes</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">👠</div></div><div class="prod-label">Heels</div></div>
+        <div><div class="prod-img"><div class="emoji-card">👞</div></div><div class="prod-label">Dress Shoes</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🥾</div></div><div class="prod-label">Boots</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🩴</div></div><div class="prod-label">Sandals</div></div>
+      </div>
+      <a class="see-more">Shop shoes →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Home Harmony</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🛏️</div></div><div class="prod-label">Bedding</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧺</div></div><div class="prod-label">Storage</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🖼️</div></div><div class="prod-label">Wall Art</div></div>
+        <div><div class="prod-img"><div class="emoji-card">💡</div></div><div class="prod-label">Lighting</div></div>
+      </div>
+      <a class="see-more">Explore home →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Shoes Under $50</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">👟</div></div><div class="prod-label">Sneakers</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🥿</div></div><div class="prod-label">Flats</div></div>
+        <div><div class="prod-img"><div class="emoji-card">👡</div></div><div class="prod-label">Wedges</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🩴</div></div><div class="prod-label">Slippers</div></div>
+      </div>
+      <a class="see-more">Shop under $50 →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>What You Need for Furry Friends</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🐕</div></div><div class="prod-label">Dog Food</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🐈</div></div><div class="prod-label">Cat Toys</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🦴</div></div><div class="prod-label">Treats</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🛖</div></div><div class="prod-label">Pet Beds</div></div>
+      </div>
+      <a class="see-more">Shop pet supplies →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Video Games and Accessories</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🎮</div></div><div class="prod-label">Controllers</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🕹️</div></div><div class="prod-label">Consoles</div></div>
+        <div><div class="prod-img"><div class="emoji-card">💿</div></div><div class="prod-label">Games</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🎧</div></div><div class="prod-label">Headsets</div></div>
+      </div>
+      <a class="see-more">Shop gaming →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Have More Fun With the Family</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🎲</div></div><div class="prod-label">Board Games</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧩</div></div><div class="prod-label">Puzzles</div></div>
+        <div><div class="prod-img"><div class="emoji-card">⛺</div></div><div class="prod-label">Outdoor</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🎪</div></div><div class="prod-label">Activities</div></div>
+      </div>
+      <a class="see-more">Shop family fun →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Finds in Home</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🍳</div></div><div class="prod-label">Cookware</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🫙</div></div><div class="prod-label">Storage</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧹</div></div><div class="prod-label">Cleaning</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🌿</div></div><div class="prod-label">Garden</div></div>
+      </div>
+      <a class="see-more">Explore finds →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>New Home Arrivals Under $50</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🪑</div></div><div class="prod-label">Chairs</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🪞</div></div><div class="prod-label">Mirrors</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧴</div></div><div class="prod-label">Organizers</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🛁</div></div><div class="prod-label">Bath Essentials</div></div>
+      </div>
+      <a class="see-more">Shop new arrivals →</a>
+    </div>
+
+  </div>
+
+  <!-- Banner row -->
+  <div class="banner-row">
+    <div class="mini-banner bg-electronics">
+      <div class="emoji-bg">🌍</div>
+      <h3>Top Picks for Pakistan</h3>
+      <p>Discover what's trending in your region right now</p>
+      <a href="#">Shop Pakistan Store →</a>
+    </div>
+    <div class="mini-banner bg-beauty">
+      <div class="emoji-bg">✨</div>
+      <h3>Level Up Your Beauty Routine</h3>
+      <p>Popular products in beauty internationally</p>
+      <a href="#">Shop Beauty →</a>
+    </div>
+  </div>
+
+  <!-- Wide section: Latest Arrivals -->
+  <div class="wide-section">
+    <h2>Discover the Latest Arrivals</h2>
+    <div class="wide-grid">
+      <div class="wide-item"><div class="wide-img">👶</div><div class="wide-label">Baby Products</div><div class="wide-sub">New arrivals</div></div>
+      <div class="wide-item"><div class="wide-img">🏠</div><div class="wide-label">Home & Kitchen</div><div class="wide-sub">Just dropped</div></div>
+      <div class="wide-item"><div class="wide-img">👗</div><div class="wide-label">Women's Fashion</div><div class="wide-sub">New in</div></div>
+      <div class="wide-item"><div class="wide-img">👔</div><div class="wide-label">Men's Style</div><div class="wide-sub">Fresh picks</div></div>
+      <div class="wide-item"><div class="wide-img">📱</div><div class="wide-label">Tech Gadgets</div><div class="wide-sub">Latest releases</div></div>
+      <div class="wide-item"><div class="wide-img">🧸</div><div class="wide-label">Kids & Toys</div><div class="wide-sub">New in toys</div></div>
+    </div>
+  </div>
+
+  <!-- More section cards row 3 -->
+  <div class="sections-grid">
+
+    <div class="section-card">
+      <h2>Step Into Style</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🥾</div></div><div class="prod-label">Ankle Boots</div></div>
+        <div><div class="prod-img"><div class="emoji-card">👠</div></div><div class="prod-label">Heeled</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🩴</div></div><div class="prod-label">Casual</div></div>
+        <div><div class="prod-img"><div class="emoji-card">👟</div></div><div class="prod-label">Athletic</div></div>
+      </div>
+      <a class="see-more">Shop footwear →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Accessorize Your Life</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">👜</div></div><div class="prod-label">Handbags</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧣</div></div><div class="prod-label">Scarves</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧤</div></div><div class="prod-label">Gloves</div></div>
+        <div><div class="prod-img"><div class="emoji-card">💎</div></div><div class="prod-label">Jewelry</div></div>
+      </div>
+      <a class="see-more">Shop accessories →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Get Ready for a Day Out With Your Little One</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🍼</div></div><div class="prod-label">Bottles</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧸</div></div><div class="prod-label">Toys</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🎒</div></div><div class="prod-label">Diaper Bags</div></div>
+        <div><div class="prod-img"><div class="emoji-card">👒</div></div><div class="prod-label">Baby Clothing</div></div>
+      </div>
+      <a class="see-more">Shop baby →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Handpicked Home Theater</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">📺</div></div><div class="prod-label">TVs</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🔊</div></div><div class="prod-label">Speakers</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🎛️</div></div><div class="prod-label">AV Receivers</div></div>
+        <div><div class="prod-img"><div class="emoji-card">📡</div></div><div class="prod-label">Streaming</div></div>
+      </div>
+      <a class="see-more">Shop home theater →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Curate Your Space</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🖼️</div></div><div class="prod-label">Art Prints</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🪴</div></div><div class="prod-label">Plants</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🕯️</div></div><div class="prod-label">Candles</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🏺</div></div><div class="prod-label">Vases</div></div>
+      </div>
+      <a class="see-more">Curate now →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Look Your Best This Season</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">👗</div></div><div class="prod-label">Dresses</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧦</div></div><div class="prod-label">Socks</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧤</div></div><div class="prod-label">Gloves</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧥</div></div><div class="prod-label">Coats</div></div>
+      </div>
+      <a class="see-more">Shop seasonal →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Must Have Baby Products</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🍼</div></div><div class="prod-label">Feeding</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🛏️</div></div><div class="prod-label">Cribs</div></div>
+        <div><div class="prod-img"><div class="emoji-card">👶</div></div><div class="prod-label">Clothing</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧸</div></div><div class="prod-label">Plush Toys</div></div>
+      </div>
+      <a class="see-more">Shop baby essentials →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Build Your Own Computer</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🖥️</div></div><div class="prod-label">Cases</div></div>
+        <div><div class="prod-img"><div class="emoji-card">⚡</div></div><div class="prod-label">PSU</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🔬</div></div><div class="prod-label">Cooling</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧩</div></div><div class="prod-label">RAM</div></div>
+      </div>
+      <a class="see-more">Build PC →</a>
+    </div>
+
+  </div>
+
+  <!-- Promo Banner -->
+  <div class="promo-banner">
+    <div class="promo-left">
+      <h2>Must-Have Deals for Everyone</h2>
+      <p>Top sellers, best prices. Shop before deals expire!</p>
+      <button class="promo-btn">See All Deals</button>
+    </div>
+    <div class="promo-right">
+      <div class="big-price">50% OFF</div>
+      <small>On select categories today</small>
+    </div>
+  </div>
+
+  <!-- Wide section: International Top Sellers -->
+  <div class="wide-section">
+    <h2>International Top Sellers</h2>
+    <div class="wide-grid">
+      <div class="wide-item"><div class="wide-img">🍳</div><div class="wide-label">Kitchen</div><div class="wide-sub">Top sellers worldwide</div></div>
+      <div class="wide-item"><div class="wide-img">🏠</div><div class="wide-label">Home</div><div class="wide-sub">Top sellers worldwide</div></div>
+      <div class="wide-item"><div class="wide-img">🔧</div><div class="wide-label">Home Improvement</div><div class="wide-sub">Top sellers worldwide</div></div>
+      <div class="wide-item"><div class="wide-img">👕</div><div class="wide-label">Apparel</div><div class="wide-sub">Popular internationally</div></div>
+      <div class="wide-item"><div class="wide-img">📡</div><div class="wide-label">Wireless</div><div class="wide-sub">Popular internationally</div></div>
+      <div class="wide-item"><div class="wide-img">💻</div><div class="wide-label">PC Products</div><div class="wide-sub">Popular internationally</div></div>
+    </div>
+  </div>
+
+  <!-- More cards -->
+  <div class="sections-grid">
+
+    <div class="section-card">
+      <h2>Books You Can't Put Down</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">📖</div></div><div class="prod-label">Fiction</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🔍</div></div><div class="prod-label">Mystery</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🚀</div></div><div class="prod-label">Sci-Fi</div></div>
+        <div><div class="prod-img"><div class="emoji-card">💡</div></div><div class="prod-label">Self-Help</div></div>
+      </div>
+      <a class="see-more">Shop books →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Travel Essentials for Your Next Trip</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🧳</div></div><div class="prod-label">Luggage</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🔌</div></div><div class="prod-label">Adapters</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🎒</div></div><div class="prod-label">Backpacks</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🗺️</div></div><div class="prod-label">Accessories</div></div>
+      </div>
+      <a class="see-more">Shop travel →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Yoga Needs Under $50</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🧘</div></div><div class="prod-label">Yoga Mats</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🎽</div></div><div class="prod-label">Activewear</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🏋️</div></div><div class="prod-label">Blocks</div></div>
+        <div><div class="prod-img"><div class="emoji-card">💧</div></div><div class="prod-label">Water Bottles</div></div>
+      </div>
+      <a class="see-more">Shop yoga →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Toys Under $30</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🚗</div></div><div class="prod-label">Cars</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧸</div></div><div class="prod-label">Plush</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🎯</div></div><div class="prod-label">Skill Toys</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🏆</div></div><div class="prod-label">Educational</div></div>
+      </div>
+      <a class="see-more">Shop toys →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Popular Items This Season</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🌟</div></div><div class="prod-label">Trending</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🔥</div></div><div class="prod-label">Hot Deals</div></div>
+        <div><div class="prod-img"><div class="emoji-card">💯</div></div><div class="prod-label">Best Rated</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🏅</div></div><div class="prod-label">Award Winners</div></div>
+      </div>
+      <a class="see-more">Shop popular →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Home and Kitchen Under $30</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🍽️</div></div><div class="prod-label">Dinnerware</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🥄</div></div><div class="prod-label">Utensils</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🫙</div></div><div class="prod-label">Containers</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧊</div></div><div class="prod-label">Ice Trays</div></div>
+      </div>
+      <a class="see-more">Shop under $30 →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Top Sellers in Toys for You</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">🎠</div></div><div class="prod-label">Carousel</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🤖</div></div><div class="prod-label">Robots</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🎨</div></div><div class="prod-label">Art Kits</div></div>
+        <div><div class="prod-img"><div class="emoji-card">🧩</div></div><div class="prod-label">Puzzles</div></div>
+      </div>
+      <a class="see-more">Shop top toys →</a>
+    </div>
+
+    <div class="section-card">
+      <h2>Top Sellers in Books for You</h2>
+      <div class="product-grid-2">
+        <div><div class="prod-img"><div class="emoji-card">📗</div></div><div class="prod-label">Bestsellers</div></div>
+        <div><div class="prod-img"><div class="emoji-card">📕</div></div><div class="prod-label">New Releases</div></div>
+        <div><div class="prod-img"><div class="emoji-card">📘</div></div><div class="prod-label">Classics</div></div>
+        <div><div class="prod-img"><div class="emoji-card">📙</div></div><div class="prod-label">Children</div></div>
+      </div>
+      <a class="see-more">Shop books →</a>
+    </div>
+
+  </div>
+
+  <!-- Banner row 2 -->
+  <div class="banner-row">
+    <div class="mini-banner bg-gaming">
+      <div class="emoji-bg">🎮</div>
+      <h3>Top Sellers in Baby Products</h3>
+      <p>Must-have items for your little one's comfort and joy</p>
+      <a href="#">Shop Baby →</a>
+    </div>
+    <div class="mini-banner bg-shoes">
+      <div class="emoji-bg">📚</div>
+      <h3>International Top Sellers in Home Improvement</h3>
+      <p>Tools, hardware, and everything to upgrade your space</p>
+      <a href="#">Shop Home Improvement →</a>
+    </div>
+  </div>
+
+  <!-- Explore Departments -->
+  <div class="wide-section">
+    <h2>Explore Departments</h2>
+    <div class="wide-grid">
+      <div class="wide-item"><div class="wide-img">🖥️</div><div class="wide-label">Electronics</div></div>
+      <div class="wide-item"><div class="wide-img">👗</div><div class="wide-label">Clothing</div></div>
+      <div class="wide-item"><div class="wide-img">🏠</div><div class="wide-label">Home & Kitchen</div></div>
+      <div class="wide-item"><div class="wide-img">📚</div><div class="wide-label">Books</div></div>
+      <div class="wide-item"><div class="wide-img">🧸</div><div class="wide-label">Toys & Games</div></div>
+      <div class="wide-item"><div class="wide-img">💄</div><div class="wide-label">Beauty</div></div>
+      <div class="wide-item"><div class="wide-img">🏋️</div><div class="wide-label">Sports</div></div>
+      <div class="wide-item"><div class="wide-img">🐾</div><div class="wide-label">Pet Supplies</div></div>
+      <div class="wide-item"><div class="wide-img">🚗</div><div class="wide-label">Automotive</div></div>
+      <div class="wide-item"><div class="wide-img">🎵</div><div class="wide-label">Music</div></div>
+      <div class="wide-item"><div class="wide-img">🎬</div><div class="wide-label">Movies & TV</div></div>
+      <div class="wide-item"><div class="wide-img">🌿</div><div class="wide-label">Garden</div></div>
+    </div>
+  </div>
+
+</div><!-- end main-content -->
+
+<!-- ===== FOOTER ===== -->
+<div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  ↑ Back to top
+</div>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-col">
+      <h4>Get to Know Us</h4>
+      <ul>
+        <li><a href="#">About Amazon</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Releases</a></li>
+        <li><a href="#">Amazon Science</a></li>
+        <li><a href="#">Investor Relations</a></li>
+        <li><a href="#">Amazon Devices</a></li>
+        <li><a href="#">Amazon Tours</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Make Money With Us</h4>
+      <ul>
+        <li><a href="#">Sell on Amazon</a></li>
+        <li><a href="#">Sell under Amazon Accelerator</a></li>
+        <li><a href="#">Protect and Build Your Brand</a></li>
+        <li><a href="#">Amazon Associates</a></li>
+        <li><a href="#">Become an Affiliate</a></li>
+        <li><a href="#">Advertise Your Products</a></li>
+        <li><a href="#">Self-Publish with KDP</a></li>
+        <li><a href="#">Host an Amazon Hub</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Amazon Payment Products</h4>
+      <ul>
+        <li><a href="#">Amazon Business Card</a></li>
+        <li><a href="#">Shop with Points</a></li>
+        <li><a href="#">Reload Your Balance</a></li>
+        <li><a href="#">Amazon Currency Converter</a></li>
+        <li><a href="#">Gift Cards</a></li>
+        <li><a href="#">Amazon Cash</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Let Us Help You</h4>
+      <ul>
+        <li><a href="#">Amazon and COVID-19</a></li>
+        <li><a href="#">Your Account</a></li>
+        <li><a href="#">Your Orders</a></li>
+        <li><a href="#">Shipping Rates & Policies</a></li>
+        <li><a href="#">Returns & Replacements</a></li>
+        <li><a href="#">Manage Your Content</a></li>
+        <li><a href="#">Amazon Assistant</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-mid">
+    <div class="footer-mid-logo">amazon<span>.com</span></div>
+    <select class="lang-sel">
+      <option>🌐 English</option>
+      <option>اردو Urdu</option>
+      <option>العربية Arabic</option>
+      <option>Español</option>
+    </select>
+    <select class="country-sel">
+      <option>🇵🇰 Pakistan</option>
+      <option>🇺🇸 United States</option>
+      <option>🇬🇧 United Kingdom</option>
+      <option>🇨🇦 Canada</option>
+    </select>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-links">
+      <a href="#">Conditions of Use</a>
+      <a href="#">Privacy Notice</a>
+      <a href="#">Consumer Health Data Privacy Disclosure</a>
+      <a href="#">Your Ads Privacy Choices</a>
+    </div>
+    <div class="footer-copy">
+      &copy; 1996-2026, <span>Amazon.com</span>, Inc. or its affiliates
+    </div>
+  </div>
+</footer>
+
+<script>
+  let slide = 0;
+  const slides = document.getElementById('heroSlides');
+  const arrows = document.querySelectorAll('.hero-arrow');
+  const total = 3;
+
+  function goSlide(n) {
+    slide = n;
+    slides.style.transform = `translateX(-${slide * 100}%)`;
+    arrows.forEach((a, i) => a.classList.toggle('active', i === slide));
+  }
+
+  setInterval(() => {
+    goSlide((slide + 1) % total);
+  }, 4000);
+
+  // Cart counter demo
+  document.querySelectorAll('.section-card, .deal-card, .wide-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const count = document.querySelector('.cart-count');
+      count.textContent = parseInt(count.textContent) + 1;
+    });
+  });
+</script>
+
+</body>
+</html>
